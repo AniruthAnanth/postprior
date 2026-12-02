@@ -20,7 +20,3 @@ The founding memo, *On Post-Prior Problems*, is the thesis the company is built 
 ## Building
 
 The PDF is `pdflatex postprior.tex`. The HTML is the same text converted with `pandoc -f latex -t html5`. The site is served as-is from `main` by GitHub Pages.
-
-## Author
-
-Aniruth Ananthanarayanan, aniruth[at]stanford[dot]edu
