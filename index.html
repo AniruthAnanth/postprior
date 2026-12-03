@@ -30,7 +30,7 @@ body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
 
 <script>
 // Visit alert: when the page is opened, email the site owner the visitor's approximate location
-// (city, region, country, looked up from the IP by a third-party service). The IP address itself is not sent or stored.
+// (city, region, country and network/ISP name, looked up from the IP by a third-party service). The IP address is not included in the email.
 (function () {
   var KEY = "5ef4eb78-529e-47da-82c1-331f5c1236ef";
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -51,11 +51,11 @@ body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
     var lookup = function () {
       return getJSON("https://ipwho.is/").then(function (d) {
         if (!d || d.success === false) throw 0;
-        return { city: d.city, region: d.region, country: d.country };
+        return { city: d.city, region: d.region, country: d.country, network: (d.connection && (d.connection.org || d.connection.isp)) || "" };
       }).catch(function () {
         return getJSON("https://ipapi.co/json/").then(function (d) {
           if (!d || d.error) throw 0;
-          return { city: d.city, region: d.region, country: d.country_name };
+          return { city: d.city, region: d.region, country: d.country_name, network: d.org || "" };
         });
       }).catch(function () { return {}; });
     };
@@ -69,10 +69,11 @@ body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           access_key: KEY,
-          subject: "postprior.me opened from " + place,
+          subject: "postprior.me opened from " + place + (g.network ? " (" + g.network + ")" : ""),
           from_name: "postprior.me",
           botcheck: "",
           location: place,
+          network: g.network || "unknown",
           visitor_timezone: tz,
           language: navigator.language || "",
           referrer: document.referrer || "direct",
