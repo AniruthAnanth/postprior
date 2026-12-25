@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On Post-Prior Problems | Post Prior</title>
-<meta name="description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan.">
-<meta name="author" content="Aniruth Ananthanarayanan">
+<meta name="description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan and Naren Ganesh.">
+<meta name="author" content="Aniruth Ananthanarayanan, Naren Ganesh">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://postprior.me/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Post Prior">
 <meta property="og:title" content="On Post-Prior Problems">
-<meta property="og:description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan.">
+<meta property="og:description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan and Naren Ganesh.">
 <meta property="og:url" content="https://postprior.me/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="On Post-Prior Problems">
-<meta name="twitter:description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"On Post-Prior Problems","description":"Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan.","url":"https://postprior.me/","mainEntityOfPage":"https://postprior.me/","inLanguage":"en","author":{"@type":"Person","name":"Aniruth Ananthanarayanan","sameAs":["https://www.linkedin.com/in/aniruth-ananthanarayanan/"]},"publisher":{"@type":"Organization","name":"Post Prior","url":"https://postprior.me/"}}</script>
+<meta name="twitter:description" content="Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan and Naren Ganesh.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"On Post-Prior Problems","description":"Why superintelligence needs infrastructure that lets AI learn from reality, not just imitate existing knowledge. An essay by Aniruth Ananthanarayanan and Naren Ganesh.","url":"https://postprior.me/","mainEntityOfPage":"https://postprior.me/","inLanguage":"en","author":[{"@type":"Person","name":"Aniruth Ananthanarayanan","sameAs":["https://www.linkedin.com/in/aniruth-ananthanarayanan/"]},{"@type":"Person","name":"Naren Ganesh"}],"publisher":{"@type":"Organization","name":"Post Prior","url":"https://postprior.me/"}}</script>
 <style>
 body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
+.authors { display: flex; flex-wrap: wrap; gap: 1em 4em; margin: 1em 0; }
+.authors p { margin: 0; }
 </style>
 </head>
 <body>
@@ -26,7 +28,10 @@ body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
 <article>
 <header>
 <h1>On Post-Prior Problems</h1>
+<div class="authors">
 <p>Aniruth Ananthanarayanan<br><a href="mailto:aniruth@stanford.edu">aniruth@stanford.edu</a></p>
+<p>Naren Ganesh<br><a href="mailto:naren.ganesh@columbia.edu">naren.ganesh@columbia.edu</a></p>
+</div>
 </header>
 <p>I believe that generalist artificial intelligence (AI)—specifically in the form of large language models—, despite its extraordinary fluency within a myriad of domains, has so far added surprisingly little intellectually rich value, where I take value to mean new knowledge or new capability that did not previously exist. As we hurtle towards a poorly characterized vision of superintelligence (SI), grappling with the distinction between the imitation of existing intelligence and the generation of fundamentally new knowledge becomes imperative. Much of what we find remarkable in frontier models is their ability to synthesize, distill, and operationalize the accumulated knowledge of humanity. While this is an extraordinary feat in and of itself (and has made the rise of full-stack AI companies, AI transformation, and AI-native private equity rollups feel like a natural next step as the frontier labs work towards positive margins), I suspect that the intellectual and economic promises underpinning our present investment in AI will ultimately necessitate capabilities that extend considerably beyond this.</p>
 <p>The starting point of my thesis is the observation that many of the domains in which AI has demonstrated genuinely novel capabilities, particularly mathematics and computer science and narrow structural tasks like protein folding, share two key properties: they rely on well-specified priors and there exists a mechanism by which the validity of an output can be established independently of the intelligence that produced it. The importance of this lies not only in our ability to certify the correctness of an output, but in the utility of such a verdict as a signal through which further knowledge may be discovered. The question of intelligence in this line of thinking becomes more interesting when we consider “open-world” problems, i.e., domains in which our understanding of the underlying system is itself incomplete; here even reasoning impeccably from first principles may be of little utility and perhaps even unproductive if the principles from which we reason constitute an inadequate representation of reality. A cluster of frontier agents that conducts experiments at a rate orders of magnitude greater than that of a research laboratory led by a human scientist may simply arrive at erroneous conclusions with greater expediency and conviction than their fleshier counterparts. It is this class of problems that I believe is the next step towards meaningful developments in AI: “post-prior” problems, a set of problems whose resolution may necessitate the revision or discovery of the very explanatory frameworks within which they are initially formulated.</p>
