@@ -1,44 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post Prior</title>
-<meta name="description" content="Post Prior is building the epistemic infrastructure for AI-driven scientific discovery.">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://postprior.me/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Post Prior">
-<meta property="og:title" content="Post Prior">
-<meta property="og:description" content="Post Prior is building the epistemic infrastructure for AI-driven scientific discovery.">
-<meta property="og:url" content="https://postprior.me/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Post Prior">
-<meta name="twitter:description" content="Post Prior is building the epistemic infrastructure for AI-driven scientific discovery.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Post Prior","url":"https://postprior.me/","description":"Post Prior is building the epistemic infrastructure for AI-driven scientific discovery."}</script>
-<style>
-body { max-width: 800px; margin: 0 auto; padding: 8px; font-size: 12pt; }
-.top { display: flex; justify-content: space-between; margin: 1em 0; }
-.authors { display: flex; flex-wrap: wrap; gap: 1em 4em; margin: 1em 0; }
-.authors p { margin: 0; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Prior Inc.</title>
+<style>@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 500; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-600.woff2") format("woff2"); }
+:root{--red-4: #2c5cd7c3;--red-6: #2148ab;--warm-0-5: #fcfbfa;--warm-1: #f9f7f4;--warm-2-7: #d2cfcb;--warm-10: #141211;--color-primary: var(--red-6);--color-primary-light: var(--red-4);--color-fg-default: var(--warm-10);--color-fg-primary: var(--color-primary);--color-fg-primary-light: var(--color-primary-light);--color-fg-on-bg-primary: white;--color-bg-page: var(--warm-1);--color-bg-chrome: var(--warm-0-5);--color-border-default: var(--warm-2-7);--btn-primary-color-border: var(--color-primary-light);--link-color-fg: var(--color-fg-primary-light);--navbar-color-bg: var(--color-bg-chrome);--navbar-color-border: var(--color-border-default);--space-0: 0;--space-1: 4px;--space-3: 12px;--space-4: 16px;--space-6: 24px;--space-8: 32px;--space-12: 48px;--space-16: 64px;--space-24: 96px;--space-32: 128px;--z-header: 9200;--border-radius-md: 4px;--ff-primary: "Open Sans", sans-serif;--fs-h1: 2rem;--fs-h1-lh: 1.25em;--fs-h3: 1.375rem;--fs-h3-lh: 1.5em;--fs-f4: 1rem;--fs-f4-lh: 1.5em;--top-offset: 0;--scroll-offset-padding: 16px;--display-light: initial;--display-dark: none;}
+@media (min-width: 768px){:root{--fs-h1: 2.5rem;--fs-h3: 1.5rem;}}
+html{ line-height: 1.15; text-size-adjust: 100%; }
+body{ margin: 0px; }
+main{ display: block; }
+h1{ font-size: 2em; margin: 0.67em 0px; }
+a{ background-color: transparent; }
+img{ border-style: none; }
+button, input, optgroup, select, textarea{ font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0px; }
+button, input{ overflow: visible; }
+button, select{ text-transform: none; }
+button, [type="button"], [type="reset"], [type="submit"]{ appearance: button; }
+[type="number"]::-webkit-inner-spin-button, [type="number"]::-webkit-outer-spin-button{ height: auto; }
+[type="search"]::-webkit-search-decoration{ appearance: none; }
+::-webkit-file-upload-button{ appearance: button; font: inherit; }
+@keyframes spin { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+*{ box-sizing: border-box; }
+html{ font-family: var(--ff-primary); scroll-behavior: smooth; scroll-padding-top: calc(var(--top-offset) + var(--scroll-offset-padding)); scroll-padding-bottom: var(--scroll-offset-padding); }
+body{ position: relative; color: var(--color-fg-default); background: #2d49a5; }
+a{ color: var(--link-color-fg); text-decoration: none; cursor: pointer; }
+h1, h2, h3, h4, h5, h6, p, small{ font-family: var(--ff-primary); margin: 0px; }
+h1{ font-size: var(--fs-h1); line-height: var(--fs-h1-lh); }
+h3{ font-size: var(--fs-h3); line-height: var(--fs-h3-lh); }
+body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
+:not(:defined){ visibility: hidden; }
+.h1, .h2, .h3, .h4, .h5, .h6, .f4, .f5, .f6, .f7{ margin: 0px; font-family: var(--ff-primary) !important; }
+.f4{ font-size: var(--fs-f4) !important; line-height: var(--fs-f4-lh) !important; }
+.h1-mktg, .h2-mktg, .h3-mktg, .h4-mktg, .f0-mktg, .f1-mktg, .f2-mktg, .f3-mktg{ margin: 0px; font-family: var(--ff-primary) !important; }
+.h4-mktg{ font-size: 1.25rem !important; line-height: 1.5em !important; }
+.f1-mktg{ font-size: 1.375rem !important; line-height: 1.25em !important; font-weight: 400 !important; }
+.f4-mktg{ font-size: 1rem !important; line-height: 1.5em !important; font-weight: 400 !important; }
+.f5-mktg{ font-size: 0.875rem !important; line-height: 1.5em !important; font-weight: 400 !important; }
+@media (min-width: 768px){.f1-mktg{ font-size: 1.75rem !important; line-height: 1.25em !important; }}
+.l-cols{ display: grid; grid-template-columns: repeat(12, 1fr); }
+.l-cols > *{ grid-column: span 12; }
+@media (min-width: 768px){.md\:l-col-6{ grid-column: span 6; }}
+.container-xl{ width: 100%; max-width: 1280px; margin-right: auto; margin-left: auto; }
+.container-md{ width: 100%; max-width: 768px; margin-right: auto; margin-left: auto; }
+.p-responsive{ padding-left: var(--space-4); padding-right: var(--space-4); }
+@media (min-width: 768px){.p-responsive{ padding-left: var(--space-8); padding-right: var(--space-8); }}
+@media (min-width: 1008px){.p-responsive{ padding-left: var(--space-12); padding-right: var(--space-12); }}
+.btn{ font-size: inherit; font-family: inherit; line-height: 1.5; display: inline-flex; align-items: center; justify-content: center; padding: 0px; margin: 0px; appearance: none; text-decoration: none; cursor: pointer; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; box-shadow: none; color: var(--color-fg-default); transition: color 0.1s linear, background-color 0.1s linear, opacity 0.1s linear; }
+.btn--primary{ color: var(--color-fg-on-bg-primary); background-color: var(--color-primary-light); border: 1px solid var(--btn-primary-color-border); border-radius: var(--border-radius-md); font-weight: bold; font-size: var(--fs-f4); font-family: var(--ff-primary); }
+:root{--btn-md-padding: var(--space-3);--btn-md-height: var(--space-8);}
+.btn--md, .btn--primary, .btn--secondary, .btn--tertiary{ padding: 0 var(--btn-px, var(--btn-md-padding)); min-height: var(--btn-md-height); }
+.btn r-icon, r-button r-icon{ width: var(--space-6); height: var(--space-6); }
+.Body{ display: flex; flex-direction: column; background: var(--color-bg-page); min-height: 100vh; }
+.Body_content{ flex: 1 1 auto; display: flex; flex-direction: column; position: relative; }
+.Header{ background-color: var(--navbar-color-bg); border-bottom: 1px solid var(--navbar-color-border); z-index: var(--z-header); }
+.List--condensed .List_item, r-list[spacing="condensed"] r-list-item::part(base){ padding: var(--space-1) var(--space-4); }
+.none{ display: none !important; }
+.flex{ display: flex !important; }
+.grid{ display: grid !important; }
+.flex-col{ flex-direction: column !important; }
+.flex-auto{ flex: 1 1 auto !important; }
+.flex-1{ flex: 1 1 0% !important; }
+.items-center{ align-items: center !important; }
+.justify-center{ justify-content: center !important; }
+.items-end{ align-items: flex-end !important; }
+.justify-end{ justify-content: flex-end !important; }
+.grid-cols-1{ grid-template-columns: repeat(1, minmax(0px, 1fr)) !important; }
+.sticky{ position: sticky !important; }
+.top-0{ top: 0px !important; }
+.text-center{ text-align: center !important; }
+.text-right{ text-align: right !important; }
+.underline{ text-decoration: underline !important; }
+.font-normal{ font-weight: normal !important; }
+.font-semibold{ font-weight: 500 !important; }
+.display-light{ display: var(--display-light) !important; }
+.display-dark{ display: var(--display-dark) !important; }
+.border-t{ border-top-width: 1px !important; border-top-style: solid !important; border-color: var(--color-border-default) !important; }
+@media print{.print\:none{ display: none !important; }}
+@media (min-width: 768px){.md\:none{ display: none !important; }.md\:flex{ display: flex !important; }.md\:flex-auto{ flex: 1 1 auto !important; }}
+@media (min-width: 1024px){.lg\:flex{ display: flex !important; }.lg\:flex-row{ flex-direction: row !important; }.lg\:border-r{ border-right-width: 1px !important; border-right-style: solid !important; border-color: var(--color-border-default) !important; }}
+.max-w-prose{ max-width: 75ch !important; }
+.w-full{ width: 100% !important; }
+.w-v80{ width: 80% !important; }
+.w-32{ width: var(--space-32) !important; }
+.h-6{ height: var(--space-6) !important; }
+.h-8{ height: var(--space-8) !important; }
+.h-16{ height: var(--space-16) !important; }
+@media (min-width: 768px){.md\:h-8{ height: var(--space-8) !important; }.md\:h-24{ height: var(--space-24) !important; }}
+.color-fg-inherit{ color: inherit !important; }
+.color-fg-primary{ color: var(--color-fg-primary) !important; }
+.color-fg-default{ color: var(--color-fg-default) !important; }
+.color-fg-on-bg-primary{ color: var(--color-fg-on-bg-primary) !important; }
+.color-bg-primary{ background-color: var(--color-primary) !important; }
+.m-auto{ margin: auto !important; }
+.my-1{ margin-top: var(--space-1) !important; margin-bottom: var(--space-1) !important; }
+.mt-1{ margin-top: var(--space-1) !important; }
+.mt-8{ margin-top: var(--space-8) !important; }
+.mt-12{ margin-top: var(--space-12) !important; }
+.mr-8{ margin-right: var(--space-8) !important; }
+.mb-24{ margin-bottom: var(--space-24) !important; }
+.p-4{ padding: var(--space-4) !important; }
+.p-8{ padding: var(--space-8) !important; }
+.px-8{ padding-left: var(--space-8) !important; padding-right: var(--space-8) !important; }
+.py-24{ padding-top: var(--space-24) !important; padding-bottom: var(--space-24) !important; }
+.pt-4{ padding-top: var(--space-4) !important; }
+.pt-16{ padding-top: var(--space-16) !important; }
+.pb-8{ padding-bottom: var(--space-8) !important; }
+.pb-16{ padding-bottom: var(--space-16) !important; }
+.gap-4{ gap: var(--space-4) !important; }
+.gap-8{ gap: var(--space-8) !important; }
+@media (min-width: 768px){.md\:mt-0{ margin-top: var(--space-0) !important; }.md\:py-8{ padding-top: var(--space-8) !important; padding-bottom: var(--space-8) !important; }}
+@media (min-width: 1024px){.lg\:m-0{ margin: var(--space-0) !important; }.lg\:pr-4{ padding-right: var(--space-4) !important; }.lg\:pl-4{ padding-left: var(--space-4) !important; }}
+:root{--top-offset: var(--space-16);}
+@media (min-width: 768px){:root{--top-offset: var(--space-24);}}
+.company-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;height:50vh;min-height:340px;padding-block:48px!important;background-color:#2d49a5!important}
+.company-hero h1{position:relative;z-index:1;color:#fff;-webkit-text-stroke:0;paint-order:normal}
+.company-hero-flow{position:absolute;z-index:0;left:50%;top:0;width:100%;height:100%;transform:translateX(-50%);pointer-events:none}
+.company-hero-flow canvas{display:block;width:100%;height:100%}
+@media(max-width:767px){
+  .company-hero{height:100svh;min-height:100svh;padding:32px 0!important}
+  .company-hero h1{font-size:clamp(21px,5.5vw,28px)!important;line-height:1.18!important;max-width:30ch!important}
+  .company-hero-flow{opacity:.24}
+  .container-md{max-width:560px}
+  .container-md .l-cols{row-gap:28px}
+  .container-md .md\:l-col-6{grid-column:span 12}
+  .company-hero + .mt-12{margin-top:32px!important;margin-bottom:24px!important}
+}
 </style>
 </head>
 <body>
-<nav class="top">
-<a href="/">Post Prior</a>
-<a href="/thesis/">Thesis</a>
-</nav>
-<hr>
-<main>
-<h1>Intelligence beyond established knowledge.</h1>
-<p>Post Prior is building the epistemic infrastructure for AI-driven scientific discovery.</p>
-<p>We develop systems that enable AI to formulate, evaluate, and revise scientific hypotheses in domains where humanity’s understanding of reality remains incomplete.</p>
-<p><a href="/thesis/">Read our founding thesis</a></p>
-<h2>Get in touch to start solving the biggest problems.</h2>
-<div class="authors">
-<p>Aniruth Ananthanarayanan<br>Contact for biology labs<br><a href="mailto:aniruth@stanford.edu">aniruth@stanford.edu</a></p>
-<p>Naren Ganesh<br>Contact for physics labs<br><a href="mailto:naren.ganesh@columbia.edu">naren.ganesh@columbia.edu</a></p>
+<div class="Body">
+
+<div class="sticky top-0 print:none" style="z-index: var(--z-header);">
+	<!-- <header class="Header">
+				<div class="container-xl p-responsive flex items-center w-full h-16 md:py-8 md:h-24">
+			<div class="flex-1 md:none"></div>
+			<div>
+				<a class="flex" href="index.html">
+					<img class="h-6 md:h-8 display-light" src="assets/logo.svg" alt="Post Prior Home">
+					<img class="h-6 md:h-8 display-dark" src="assets/logo.svg" alt="Post Prior Home">
+				</a>
+			</div>
+		</div>
+	</header> -->
+	<div id="global-notification"></div>
 </div>
-</main>
+
+<div class="Body_content">
+<main>
+
+	<div class="company-hero py-24 color-bg-primary color-fg-on-bg-primary">
+		<div class="company-hero-flow" aria-hidden="true"><canvas></canvas></div>
+		<div class="container-xl p-responsive">
+			<h1 class="f1-mktg font-normal text-center max-w-prose m-auto">
+				Post Prior develops training infrastructure and orchestration systems to develop artifical intelligence models for scientific discovery.
+			</h1>
+		</div>
+	</div>
+
+						<div class="mt-12 mb-12">
+
+<div class="container-md p-responsive pt-4 pb-16">
+	<div class="flex justify-center">
+		<div class="l-cols md:flex-auto">
+			<div class="md:l-col-6">
+				<h3 class="h4-mktg color-fg-primary">Biology</h3>
+				<div class="f4-mktg">
+					<div class="font-semibold">Aniruth Ananthanarayanan</div>
+					<div>
+            Cofounder and CEO<br>
+						Palo Alto, California 94305<br>
+            <a class="color-fg-default" href="mailto:aniruth@stanford.edu">aniruth[at]stanford.edu</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="mt-8 md:mt-0 md:l-col-6">
+				<h3 class="h4-mktg color-fg-primary">Physics</h3>
+				<div class="f4-mktg">
+					<div class="font-semibold">Naren Ganesh</div>
+					<div>
+            Cofounder and Chief Scientist<br>
+						New York, New York 10022<br>
+						<a class="color-fg-default" href="mailto:naren.ganesh@columbia.edu">naren.ganesh[at]columbia.edu</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script>
+		(() => {
+		  const canvas = document.querySelector('.company-hero-flow canvas');
+		  const ctx = canvas.getContext('2d');
+		  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		  let width, height, spacing, drops = [], raf, lastStep = 0, nextWave = 0;
+	  const radius = 4.2, baseStepDelay = 80;
+		  function setup() {
+		    const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+		    width = box.width; height = box.height; canvas.width = width*dpr; canvas.height = height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+		    spacing=radius*2+2;
+		    const columns=Math.max(1,Math.floor(width/spacing));
+		    drops=[]; lastStep=performance.now(); nextWave=lastStep;
+		  }
+		  let last=0, elapsed=0;
+		  function draw(now) {
+		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; ctx.clearRect(0,0,width,height); ctx.fillStyle='#2c5cd7c3';
+	    const speedMultiplier=Math.min(2,Math.pow(1.1,Math.floor(drops.length/5)));
+	    const stepDelay=baseStepDelay/speedMultiplier;
+	    if(!reducedMotion&&now>=nextWave){
+		      const columns=Math.max(1,Math.floor(width/spacing)), counts=Array(columns).fill(0);
+	      for(const d of drops){const col=Math.max(0,Math.min(columns-1,Math.floor(d.target.x/width*columns)));counts[col]++;}
+		      for(let col=0;col<columns;col++){
+	        const z=(col-(columns-1)/2)/(columns*.19), probability=.01*(.3+1.5*Math.exp(-.5*z*z));
+		        if(Math.random()>probability) continue;
+		        const x=(col+.5)*width/columns, y=height-radius-spacing/2-counts[col]*spacing;
+	        const startY=Math.min(-radius-spacing,y-3*spacing);
+	        drops.push({target:{x,y},x,y:startY,startY,active:true,done:false});
+		      }
+		      nextWave=now+stepDelay;
+		    }
+		    if(!reducedMotion&&now-lastStep>=stepDelay){lastStep=now;for(const d of drops)if(d.active){d.y=Math.min(d.target.y,d.y+spacing);if(d.y>=d.target.y){d.y=d.target.y;d.active=false;d.done=true;}}}
+		    for (const d of drops) {
+		      if(d.done||d.active){ctx.beginPath();ctx.arc(d.done?d.target.x:d.x,d.done?d.target.y:d.y,radius,0,Math.PI*2);ctx.fill();}
+		    }
+		    if(!reducedMotion) raf=requestAnimationFrame(draw);
+		  }
+		  setup(); window.addEventListener('resize',()=>{cancelAnimationFrame(raf);setup();last=0;elapsed=0;draw(performance.now());}); draw(performance.now());
+		})();
+		</script>
+	</div>
+</div>
+						</div>
+					</main>
+							</div>
+</div>
 </body>
 </html>
