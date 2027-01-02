@@ -227,7 +227,7 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 		  }
 		  let last=0, elapsed=0;
 		  function draw(now) {
-		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; ctx.clearRect(0,0,width,height); ctx.fillStyle=dotColor;
+		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; 
 	    const speedMultiplier=Math.min(2,Math.pow(1.1,Math.floor(drops.length/5)));
 	    const stepDelay=baseStepDelay/speedMultiplier;
 	    if(!motionPreference.matches && !paused&&now>=nextWave){
@@ -244,9 +244,7 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 		      nextWave=now+stepDelay;
 		    }
 		    if(!motionPreference.matches && !paused&&now-lastStep>=stepDelay){lastStep=now;for(const d of drops)if(d.active){d.y=Math.min(d.target.y,d.y+spacing);if(d.y>=d.target.y){d.y=d.target.y;d.active=false;d.done=true;}}}
-		    for (const d of drops) {
-		      if(d.done||d.active){ctx.beginPath();ctx.arc(d.done?d.target.x:d.x,d.done?d.target.y:d.y,radius,0,Math.PI*2);ctx.fill();}
-		    }
+            paint();
 		    if(!motionPreference.matches && !paused) raf=requestAnimationFrame(draw);
 		  }
 		  button.hidden=false;
@@ -258,25 +256,31 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
             cancelAnimationFrame(raf);
             if (!paused) draw(performance.now());
           };
-          motionPreference.onchange=()=>{cancelAnimationFrame(raf);setup();draw(performance.now());};
-          setup(); new ResizeObserver(() => {
-            const box = canvas.getBoundingClientRect();
-            if (width === box.width && height === box.height) return;
-            if (width === box.width) {
-              const delta = box.height - height;
-              height = box.height;
-              const scale = Math.min(devicePixelRatio || 1, 2);
-              canvas.height = height * scale;
-              ctx.setTransform(scale, 0, 0, scale, 0, 0);
-              for (const dot of drops) {
-                dot.target.y += delta;
-                dot.y += delta;
-              }
-            } else {
-              setup();
+          motionPreference.onchange=()=>{cancelAnimationFrame(raf);draw(performance.now());};
+          setup();
+          // Keep simulation coordinates stable; resize only the projection onto the canvas.
+          function paint() {
+            ctx.clearRect(0, 0, width * scaleX, height * scaleY);
+            ctx.fillStyle = dotColor;
+            const size = radius * Math.min(scaleX, scaleY, 1);
+            for (const dot of drops) {
+              ctx.beginPath();
+              ctx.arc(dot.x * scaleX, dot.y * scaleY, size, 0, Math.PI * 2);
+              ctx.fill();
             }
-            cancelAnimationFrame(raf);
-            draw(performance.now());
+          }
+          let scaleX = 1, scaleY = 1;
+          new ResizeObserver(() => {
+            const box = canvas.getBoundingClientRect();
+            if (!box.width || !box.height) return;
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            scaleX = box.width / width;
+            scaleY = box.height / height;
+            canvas.width = Math.round(box.width * dpr);
+            canvas.height = Math.round(box.height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            dotColor = getComputedStyle(canvas).getPropertyValue('--dot-color').trim() || '#2c5cd7c3';
+            paint();
           }).observe(canvas); draw(performance.now());
 		})();
 		</script>
