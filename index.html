@@ -231,14 +231,14 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 	    const speedMultiplier=Math.min(2,Math.pow(1.1,Math.floor(drops.length/5)));
 	    const stepDelay=baseStepDelay/speedMultiplier;
 	    if(!motionPreference.matches && !paused&&now>=nextWave){
-		      const columns=Math.max(1,Math.floor(width/spacing)), counts=Array(columns).fill(0);
-	      for(const d of drops){const col=Math.max(0,Math.min(columns-1,Math.floor(d.target.x/width*columns)));counts[col]++;}
+		      const columns=Math.max(1,Math.floor(viewWidth/spacing)), counts=Array(columns).fill(0);
+	      for(const d of drops){const col=Math.round((d.x-width/2)/spacing)+Math.floor(columns/2);if(col>=0 && col<columns) counts[col]++;}
 		      for(let col=0;col<columns;col++){
 	        const z=(col-(columns-1)/2)/(columns*.19), probability=.01*(.3+1.5*Math.exp(-.5*z*z));
 		        if(Math.random()>probability) continue;
-		        const x=(col+.5)*width/columns, y=height-radius-spacing/2-counts[col]*spacing;
-	        if (y < radius) continue;
-            const startY=Math.min(-radius-spacing,y-3*spacing);
+		        const x=width/2+(col-Math.floor(columns/2))*spacing, y=height-radius-spacing/2-counts[col]*spacing;
+	        if (y + viewHeight - height < radius) continue;
+            const startY=Math.min(height-viewHeight-radius-spacing,y-3*spacing);
 	        drops.push({target:{x,y},x,y:startY,startY,active:true,done:false});
 		      }
 		      nextWave=now+stepDelay;
@@ -260,22 +260,23 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
           setup();
           // Keep simulation coordinates stable; resize only the projection onto the canvas.
           function paint() {
-            ctx.clearRect(0, 0, width * scaleX, height * scaleY);
+            ctx.clearRect(0, 0, viewWidth, viewHeight);
             ctx.fillStyle = dotColor;
-            const size = radius * Math.min(scaleX, scaleY, 1);
+            const left = (viewWidth - width) / 2;
+            const bottom = viewHeight - height;
             for (const dot of drops) {
               ctx.beginPath();
-              ctx.arc(dot.x * scaleX, dot.y * scaleY, size, 0, Math.PI * 2);
+              ctx.arc(dot.x + left, dot.y + bottom, radius, 0, Math.PI * 2);
               ctx.fill();
             }
           }
-          let scaleX = 1, scaleY = 1;
+          let viewWidth = width, viewHeight = height;
           new ResizeObserver(() => {
             const box = canvas.getBoundingClientRect();
             if (!box.width || !box.height) return;
             const dpr = Math.min(devicePixelRatio || 1, 2);
-            scaleX = box.width / width;
-            scaleY = box.height / height;
+            viewWidth = box.width;
+            viewHeight = box.height;
             canvas.width = Math.round(box.width * dpr);
             canvas.height = Math.round(box.height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
