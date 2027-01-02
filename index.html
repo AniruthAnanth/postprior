@@ -123,8 +123,8 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 .company-hero-flow canvas{display:block;width:100%;height:100%}
 @media(max-width:767px){
   .company-hero{height:100svh;min-height:100svh;padding:32px 0!important}
-  .company-hero h1{font-size:clamp(21px,5.5vw,28px)!important;line-height:1.18!important;max-width:30ch!important}
-  .company-hero-flow{opacity:.24}
+  .company-hero h1{font-size:clamp(24px,6.5vw,34px)!important;line-height:1.18!important;max-width:25ch!important;text-wrap:balance}
+  .company-hero-flow{--dot-color:#8098de}
   .container-md{max-width:560px}
   .container-md .l-cols{row-gap:28px}
   .container-md .md\:l-col-6{grid-column:span 12}
@@ -210,7 +210,9 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
           let paused = false;
 		  let width, height, spacing, drops = [], raf, lastStep = 0, nextWave = 0;
 	  const radius = 4.2, baseStepDelay = 80;
+		  let dotColor;
 		  function setup() {
+            dotColor=getComputedStyle(canvas).getPropertyValue('--dot-color').trim() || '#2c5cd7c3';
 		    const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
 		    width = box.width; height = box.height; canvas.width = width*dpr; canvas.height = height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
 		    spacing=radius*2+2;
@@ -219,7 +221,7 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 		  }
 		  let last=0, elapsed=0;
 		  function draw(now) {
-		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; ctx.clearRect(0,0,width,height); ctx.fillStyle='#2c5cd7c3';
+		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; ctx.clearRect(0,0,width,height); ctx.fillStyle=dotColor;
 	    const speedMultiplier=Math.min(2,Math.pow(1.1,Math.floor(drops.length/5)));
 	    const stepDelay=baseStepDelay/speedMultiplier;
 	    if(!motionPreference.matches && !paused&&now>=nextWave){
