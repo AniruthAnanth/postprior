@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post Prior Inc.</title>
-<style>@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-regular.woff2") format("woff2"); }
-@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 500; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-500.woff2") format("woff2"); }
-@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; src: local(""), url("/font/rds/OpenSans/open-sans-v34-latin-600.woff2") format("woff2"); }
-:root{--red-4: #2c5cd7c3;--red-6: #2148ab;--warm-0-5: #fcfbfa;--warm-1: #f9f7f4;--warm-2-7: #d2cfcb;--warm-10: #141211;--color-primary: var(--red-6);--color-primary-light: var(--red-4);--color-fg-default: var(--warm-10);--color-fg-primary: var(--color-primary);--color-fg-primary-light: var(--color-primary-light);--color-fg-on-bg-primary: white;--color-bg-page: var(--warm-1);--color-bg-chrome: var(--warm-0-5);--color-border-default: var(--warm-2-7);--btn-primary-color-border: var(--color-primary-light);--link-color-fg: var(--color-fg-primary-light);--navbar-color-bg: var(--color-bg-chrome);--navbar-color-border: var(--color-border-default);--space-0: 0;--space-1: 4px;--space-3: 12px;--space-4: 16px;--space-6: 24px;--space-8: 32px;--space-12: 48px;--space-16: 64px;--space-24: 96px;--space-32: 128px;--z-header: 9200;--border-radius-md: 4px;--ff-primary: "Open Sans", sans-serif;--fs-h1: 2rem;--fs-h1-lh: 1.25em;--fs-h3: 1.375rem;--fs-h3-lh: 1.5em;--fs-f4: 1rem;--fs-f4-lh: 1.5em;--top-offset: 0;--scroll-offset-padding: 16px;--display-light: initial;--display-dark: none;}
+<meta name="description" content="Post Prior builds training infrastructure and orchestration systems for AI models used in scientific discovery.">
+<link rel="canonical" href="https://postprior.me/">
+<style>:root{--red-4: #2c5cd7c3;--red-6: #2148ab;--warm-0-5: #fcfbfa;--warm-1: #f9f7f4;--warm-2-7: #d2cfcb;--warm-10: #141211;--color-primary: var(--red-6);--color-primary-light: var(--red-4);--color-fg-default: var(--warm-10);--color-fg-primary: var(--color-primary);--color-fg-primary-light: var(--color-primary-light);--color-fg-on-bg-primary: white;--color-bg-page: var(--warm-1);--color-bg-chrome: var(--warm-0-5);--color-border-default: var(--warm-2-7);--btn-primary-color-border: var(--color-primary-light);--link-color-fg: var(--color-fg-primary-light);--navbar-color-bg: var(--color-bg-chrome);--navbar-color-border: var(--color-border-default);--space-0: 0;--space-1: 4px;--space-3: 12px;--space-4: 16px;--space-6: 24px;--space-8: 32px;--space-12: 48px;--space-16: 64px;--space-24: 96px;--space-32: 128px;--z-header: 9200;--border-radius-md: 4px;--ff-primary: "Open Sans", sans-serif;--fs-h1: 2rem;--fs-h1-lh: 1.25em;--fs-h3: 1.375rem;--fs-h3-lh: 1.5em;--fs-f4: 1rem;--fs-f4-lh: 1.5em;--top-offset: 0;--scroll-offset-padding: 16px;--display-light: initial;--display-dark: none;}
 @media (min-width: 768px){:root{--fs-h1: 2.5rem;--fs-h3: 1.5rem;}}
 html{ line-height: 1.15; text-size-adjust: 100%; }
 body{ margin: 0px; }
@@ -131,6 +130,14 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
   .container-md .md\:l-col-6{grid-column:span 12}
   .company-hero + .mt-12{margin-top:32px!important;margin-bottom:24px!important}
 }
+
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.company-hero button{position:absolute;bottom:8px;right:16px;background:#2d49a5;color:white;border:1px solid #a5b5df;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}
+footer{border-top:1px solid #d2cfcb;display:flex;flex-wrap:wrap;gap:12px 28px;padding:18px 0}
+footer a,main a[href^="mailto"]{text-decoration:underline;text-underline-offset:3px}
+main a[href^="mailto"]{overflow-wrap:anywhere}
+@media(max-width:767px){.container-md .l-cols{width:100%}.container-md .mt-8{margin-top:0!important}.company-hero{height:auto;min-height:100svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.company-hero button{display:none}}
 </style>
 </head>
 <body>
@@ -156,9 +163,10 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 
 	<div class="company-hero py-24 color-bg-primary color-fg-on-bg-primary">
 		<div class="company-hero-flow" aria-hidden="true"><canvas></canvas></div>
+<button type="button" id="motion" hidden>Pause animation</button>
 		<div class="container-xl p-responsive">
 			<h1 class="f1-mktg font-normal text-center max-w-prose m-auto">
-				Post Prior develops training infrastructure and orchestration systems to develop artifical intelligence models for scientific discovery.
+				Post Prior builds training infrastructure and orchestration systems for AI models used in scientific discovery.
 			</h1>
 		</div>
 	</div>
@@ -169,7 +177,7 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 	<div class="flex justify-center">
 		<div class="l-cols md:flex-auto">
 			<div class="md:l-col-6">
-				<h3 class="h4-mktg color-fg-primary">Biology</h3>
+				<h2 class="h4-mktg color-fg-primary">Biology</h2>
 				<div class="f4-mktg">
 					<div class="font-semibold">Aniruth Ananthanarayanan</div>
 					<div>
@@ -181,7 +189,7 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 			</div>
 
 			<div class="mt-8 md:mt-0 md:l-col-6">
-				<h3 class="h4-mktg color-fg-primary">Physics</h3>
+				<h2 class="h4-mktg color-fg-primary">Physics</h2>
 				<div class="f4-mktg">
 					<div class="font-semibold">Naren Ganesh</div>
 					<div>
@@ -196,7 +204,9 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 		(() => {
 		  const canvas = document.querySelector('.company-hero-flow canvas');
 		  const ctx = canvas.getContext('2d');
-		  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+          const button = document.querySelector('#motion');
+          let paused = false;
 		  let width, height, spacing, drops = [], raf, lastStep = 0, nextWave = 0;
 	  const radius = 4.2, baseStepDelay = 80;
 		  function setup() {
@@ -211,31 +221,41 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 		    const dt=Math.min((now-last)/1000,.04); last=now; elapsed+=dt*1000; ctx.clearRect(0,0,width,height); ctx.fillStyle='#2c5cd7c3';
 	    const speedMultiplier=Math.min(2,Math.pow(1.1,Math.floor(drops.length/5)));
 	    const stepDelay=baseStepDelay/speedMultiplier;
-	    if(!reducedMotion&&now>=nextWave){
+	    if(!motionPreference.matches && !paused&&now>=nextWave){
 		      const columns=Math.max(1,Math.floor(width/spacing)), counts=Array(columns).fill(0);
 	      for(const d of drops){const col=Math.max(0,Math.min(columns-1,Math.floor(d.target.x/width*columns)));counts[col]++;}
 		      for(let col=0;col<columns;col++){
 	        const z=(col-(columns-1)/2)/(columns*.19), probability=.01*(.3+1.5*Math.exp(-.5*z*z));
 		        if(Math.random()>probability) continue;
 		        const x=(col+.5)*width/columns, y=height-radius-spacing/2-counts[col]*spacing;
-	        const startY=Math.min(-radius-spacing,y-3*spacing);
+	        if (y < radius) continue;
+            const startY=Math.min(-radius-spacing,y-3*spacing);
 	        drops.push({target:{x,y},x,y:startY,startY,active:true,done:false});
 		      }
 		      nextWave=now+stepDelay;
 		    }
-		    if(!reducedMotion&&now-lastStep>=stepDelay){lastStep=now;for(const d of drops)if(d.active){d.y=Math.min(d.target.y,d.y+spacing);if(d.y>=d.target.y){d.y=d.target.y;d.active=false;d.done=true;}}}
+		    if(!motionPreference.matches && !paused&&now-lastStep>=stepDelay){lastStep=now;for(const d of drops)if(d.active){d.y=Math.min(d.target.y,d.y+spacing);if(d.y>=d.target.y){d.y=d.target.y;d.active=false;d.done=true;}}}
 		    for (const d of drops) {
 		      if(d.done||d.active){ctx.beginPath();ctx.arc(d.done?d.target.x:d.x,d.done?d.target.y:d.y,radius,0,Math.PI*2);ctx.fill();}
 		    }
-		    if(!reducedMotion) raf=requestAnimationFrame(draw);
+		    if(!motionPreference.matches && !paused) raf=requestAnimationFrame(draw);
 		  }
-		  setup(); window.addEventListener('resize',()=>{cancelAnimationFrame(raf);setup();last=0;elapsed=0;draw(performance.now());}); draw(performance.now());
+		  button.hidden=false;
+          button.onclick=()=>{
+            paused=!paused;
+            button.textContent=paused?'Resume animation':'Pause animation';
+            cancelAnimationFrame(raf);
+            if (!paused) draw(performance.now());
+          };
+          motionPreference.onchange=()=>{cancelAnimationFrame(raf);setup();draw(performance.now());};
+          setup(); window.addEventListener('resize',()=>{cancelAnimationFrame(raf);setup();last=0;elapsed=0;draw(performance.now());}); draw(performance.now());
 		})();
 		</script>
 	</div>
 </div>
 						</div>
-					</main>
+					<div class="container-md p-responsive"><footer><a href="/thesis/">Read our founding thesis</a><a href="privacy.html">Privacy and cookies</a></footer></div>
+</main>
 							</div>
 </div>
 </body>
