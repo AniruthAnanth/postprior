@@ -137,7 +137,7 @@ footer{border-top:1px solid #d2cfcb;display:flex;flex-wrap:wrap;gap:12px 28px;pa
 footer a{color:var(--color-fg-primary)}
 footer a,main a[href^="mailto"]{text-decoration:underline;text-underline-offset:3px}
 main a[href^="mailto"]{overflow-wrap:anywhere}
-@media(max-width:767px){.container-md .l-cols{width:100%}.container-md .mt-8{margin-top:0!important}.company-hero{height:auto;min-height:100svh}}
+@media(max-width:767px){.container-md .l-cols{width:100%}.container-md .mt-8{margin-top:0!important}.company-hero{height:auto;min-height:100svh;min-height:100dvh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.company-hero button{display:none}}
 </style>
 </head>
@@ -218,6 +218,18 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 		    spacing=radius*2+2;
 		    const columns=Math.max(1,Math.floor(width/spacing));
 		    drops=[]; lastStep=performance.now(); nextWave=lastStep;
+            if (matchMedia('(max-width: 767px)').matches) {
+              const peak = Math.min(10, Math.floor(height * 0.14 / spacing));
+              for (let col = 0; col < columns; col++) {
+                const z = (col - (columns - 1) / 2) / (columns * 0.19);
+                const rows = Math.round(peak * Math.exp(-0.5 * z * z));
+                const x = (col + 0.5) * width / columns;
+                for (let row = 0; row < rows; row++) {
+                  const y = height - radius - spacing / 2 - row * spacing;
+                  drops.push({x, y, target: {x, y}, active: false, done: true});
+                }
+              }
+            }
 		  }
 		  let last=0, elapsed=0;
 		  function draw(now) {
@@ -253,7 +265,25 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
             if (!paused) draw(performance.now());
           };
           motionPreference.onchange=()=>{cancelAnimationFrame(raf);setup();draw(performance.now());};
-          setup(); window.addEventListener('resize',()=>{cancelAnimationFrame(raf);setup();last=0;elapsed=0;draw(performance.now());}); draw(performance.now());
+          setup(); new ResizeObserver(() => {
+            const box = canvas.getBoundingClientRect();
+            if (width === box.width && height === box.height) return;
+            if (width === box.width) {
+              const delta = box.height - height;
+              height = box.height;
+              const scale = Math.min(devicePixelRatio || 1, 2);
+              canvas.height = height * scale;
+              ctx.setTransform(scale, 0, 0, scale, 0, 0);
+              for (const dot of drops) {
+                dot.target.y += delta;
+                dot.y += delta;
+              }
+            } else {
+              setup();
+            }
+            cancelAnimationFrame(raf);
+            draw(performance.now());
+          }).observe(canvas); draw(performance.now());
 		})();
 		</script>
 	</div>
