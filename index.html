@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post Prior Inc.</title>
-<meta name="description" content="Post Prior builds training infrastructure and orchestration systems for AI models used in scientific discovery.">
+<meta name="description" content="Post Prior builds training infrastructure for scientific discovery. Our first product, Carbon, uses statistical tests to check AI-generated hypotheses against lab data.">
 <link rel="canonical" href="https://postprior.me/">
 <style>:root{--red-4: #2c5cd7c3;--red-6: #2148ab;--warm-0-5: #fcfbfa;--warm-1: #f9f7f4;--warm-2-7: #d2cfcb;--warm-10: #141211;--color-primary: var(--red-6);--color-primary-light: var(--red-4);--color-fg-default: var(--warm-10);--color-fg-primary: var(--color-primary);--color-fg-primary-light: var(--color-primary-light);--color-fg-on-bg-primary: white;--color-bg-page: var(--warm-1);--color-bg-chrome: var(--warm-0-5);--color-border-default: var(--warm-2-7);--btn-primary-color-border: var(--color-primary-light);--link-color-fg: var(--color-fg-primary-light);--navbar-color-bg: var(--color-bg-chrome);--navbar-color-border: var(--color-border-default);--space-0: 0;--space-1: 4px;--space-3: 12px;--space-4: 16px;--space-6: 24px;--space-8: 32px;--space-12: 48px;--space-16: 64px;--space-24: 96px;--space-32: 128px;--z-header: 9200;--border-radius-md: 4px;--ff-primary: "Open Sans", sans-serif;--fs-h1: 2rem;--fs-h1-lh: 1.25em;--fs-h3: 1.375rem;--fs-h3-lh: 1.5em;--fs-f4: 1rem;--fs-f4-lh: 1.5em;--top-offset: 0;--scroll-offset-padding: 16px;--display-light: initial;--display-dark: none;}
 @media (min-width: 768px){:root{--fs-h1: 2.5rem;--fs-h3: 1.5rem;}}
@@ -132,7 +132,7 @@ body{ font-size: var(--fs-f4); line-height: var(--fs-f4-lh); }
 }
 
 a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.company-hero button{position:absolute;bottom:8px;right:16px;background:#2d49a5;color:white;border:1px solid #a5b5df;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}
+.company-hero button{position:absolute;bottom:8px;right:16px;background:transparent;color:#e1e7ff;border:0;min-width:44px;min-height:44px;padding:8px;font:13px system-ui;cursor:pointer}
 footer{border-top:1px solid #d2cfcb;display:flex;flex-wrap:wrap;gap:12px 28px;padding:18px 0}
 footer a,main a[href^="mailto"]{text-decoration:underline;text-underline-offset:3px}
 main a[href^="mailto"]{overflow-wrap:anywhere}
@@ -163,10 +163,10 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 
 	<div class="company-hero py-24 color-bg-primary color-fg-on-bg-primary">
 		<div class="company-hero-flow" aria-hidden="true"><canvas></canvas></div>
-<button type="button" id="motion" hidden>Pause animation</button>
+<button type="button" id="motion" aria-label="Pause animation" title="Pause animation" hidden>Ⅱ</button>
 		<div class="container-xl p-responsive">
 			<h1 class="f1-mktg font-normal text-center max-w-prose m-auto">
-				Post Prior builds training infrastructure and orchestration systems for AI models used in scientific discovery.
+				Post Prior builds training infrastructure for scientific discovery. Our first product, Carbon, uses statistical tests to check AI-generated hypotheses against lab data.
 			</h1>
 		</div>
 	</div>
@@ -243,7 +243,9 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 		  button.hidden=false;
           button.onclick=()=>{
             paused=!paused;
-            button.textContent=paused?'Resume animation':'Pause animation';
+            button.textContent=paused?'▶':'Ⅱ';
+            button.title=paused?'Resume animation':'Pause animation';
+            button.setAttribute('aria-label',button.title);
             cancelAnimationFrame(raf);
             if (!paused) draw(performance.now());
           };
@@ -254,7 +256,7 @@ main a[href^="mailto"]{overflow-wrap:anywhere}
 	</div>
 </div>
 						</div>
-					<div class="container-md p-responsive"><footer><a href="/thesis/">Read our founding thesis</a><a href="privacy.html">Privacy and cookies</a></footer></div>
+					<div class="container-md p-responsive"><footer><a href="/thesis/">On Post-Prior Problems · Founding thesis</a><a href="privacy.html">Privacy and cookies</a></footer></div>
 </main>
 							</div>
 </div>
